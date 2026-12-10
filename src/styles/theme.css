@@ -1,0 +1,55 @@
+@theme {
+  /* ========================================
+     IDENTIDAD VISUAL
+  ======================================== */
+
+  --color-primary: #ad3658;
+  --color-primary-hover: #8e2946;
+  --color-primary-light: #f8e5ec;
+
+  --color-secondary: #78518c;
+  --color-secondary-hover: #604071;
+  --color-secondary-light: #f1e8f5;
+
+  --color-accent: #dda83c;
+  --color-terracotta: #c76d48;
+
+  /* ========================================
+     FONDOS Y SUPERFICIES
+  ======================================== */
+
+  --color-background: #fffcf5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3e7d5;
+
+  /* ========================================
+     TEXTOS Y BORDES
+  ======================================== */
+
+  --color-text: #352b3c;
+  --color-text-muted: #756b72;
+  --color-border: #e8dfd2;
+
+  /* ========================================
+     ESTADOS FUNCIONALES
+  ======================================== */
+
+  --color-success: #287a50;
+  --color-warning: #a16207;
+  --color-error: #b42318;
+
+  /* ========================================
+     TIPOGRAFÍAS
+  ======================================== */
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "DM Sans Variable", sans-serif;
+
+  /* ========================================
+     SOMBRAS
+  ======================================== */
+
+  --shadow-soft: 0 4px 20px rgb(53 43 60 / 0.06);
+  --shadow-card: 0 8px 30px rgb(53 43 60 / 0.08);
+  --shadow-elevated: 0 12px 40px rgb(53 43 60 / 0.12);
+}
