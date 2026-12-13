@@ -12,6 +12,7 @@ import CartHeader from "../components/CartHeader";
 import CartItemList from "../components/CartItemList";
 import CartSummary from "../components/CartSummary";
 import EmptyCart from "../components/EmptyCart";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA DEL CARRITO
@@ -61,6 +62,12 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen bg-[#FFFCF5]">
+      <Seo
+        title="Carrito de compras"
+        description="Revisa los productos seleccionados antes de continuar con tu pedido."
+        pathname="/carrito"
+        noIndex
+      />
       <CartHeader totalItems={totalItems} totalLines={totalLines} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">

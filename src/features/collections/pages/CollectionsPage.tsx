@@ -17,6 +17,7 @@ import { useCollections } from "../hooks/useCollections";
 import { COLLECTION_SORT_OPTIONS } from "../types/collections.types";
 
 import type { CollectionSort } from "../types/collections.types";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA DE COLECCIONES
@@ -41,6 +42,11 @@ export default function CollectionsPage() {
 
   return (
     <section className="bg-background py-8 sm:py-10 lg:py-12">
+      <Seo
+        title="Colecciones"
+        description="Descubre nuestras colecciones de moda contemporánea, identidad cultural, raíces andinas y detalles artesanales."
+        pathname="/colecciones"
+      />
       <Container>
         {/* =================================
             HERO PRINCIPAL

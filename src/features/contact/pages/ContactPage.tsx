@@ -17,6 +17,7 @@ import ContactHours from "../components/ContactHours";
 import ContactLocation from "../components/ContactLocation";
 import ContactSocial from "../components/ContactSocial";
 import ContactFAQ from "../components/ContactFAQ";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA CONTACTO
@@ -25,6 +26,11 @@ import ContactFAQ from "../components/ContactFAQ";
 export default function ContactPage() {
   return (
     <div className="bg-background">
+      <Seo
+        title="Contacto"
+        description="Comunícate con nuestro equipo para consultar productos, pedidos, entregas, disponibilidad y opciones de personalización."
+        pathname="/contacto"
+      />
       <Container className="pb-16 pt-6 lg:pb-24 lg:pt-8">
         {/* BREADCRUMB */}
 

@@ -17,6 +17,7 @@ import AboutValues from "../components/AboutValues";
 import CulturalIdentity from "../components/CulturalIdentity";
 import AboutBenefits from "../components/AboutBenefits";
 import AboutCTA from "../components/AboutCTA";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA NOSOTROS
@@ -25,6 +26,11 @@ import AboutCTA from "../components/AboutCTA";
 export default function AboutPage() {
   return (
     <div className="bg-background">
+      <Seo
+        title="Nosotros"
+        description="Conoce nuestra propuesta de moda, cultura e identidad, inspirada en las tradiciones ecuatorianas y el diseño contemporáneo."
+        pathname="/nosotros"
+      />
       <Container className="pb-16 pt-6 lg:pb-24 lg:pt-8">
         {/* BREADCRUMB */}
 

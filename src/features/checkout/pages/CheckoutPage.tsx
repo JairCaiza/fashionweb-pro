@@ -15,6 +15,7 @@ import CheckoutActions from "../components/CheckoutActions";
 import EmptyCheckout from "../components/EmptyCheckout";
 
 import { useCheckout } from "../hooks/useCheckout";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA DEL CHECKOUT
@@ -97,6 +98,12 @@ export default function CheckoutPage() {
 
   return (
     <section className="bg-background py-8 sm:py-10 lg:py-14">
+      <Seo
+        title="Finalizar pedido"
+        description="Completa los datos necesarios para preparar tu pedido."
+        pathname="/checkout"
+        noIndex
+      />
       <Container>
         {/* Encabezado */}
 

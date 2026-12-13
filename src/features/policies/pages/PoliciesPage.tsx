@@ -14,6 +14,7 @@ import PoliciesHero from "../components/PoliciesHero";
 import PoliciesNavigation from "../components/PoliciesNavigation";
 import PolicySection from "../components/PolicySection";
 import PoliciesCTA from "../components/PoliciesCTA";
+import Seo from "../../../components/seo/Seo";
 
 export default function PoliciesPage() {
   const location = useLocation();
@@ -92,6 +93,11 @@ export default function PoliciesPage() {
 
   return (
     <div className="bg-background">
+      <Seo
+        title="Políticas y condiciones"
+        description="Consulta nuestras políticas de privacidad, condiciones de compra, entregas, devoluciones y métodos de pago."
+        pathname="/politicas"
+      />
       <Container className="pb-16 pt-6 lg:pb-24 lg:pt-8">
         {/* BREADCRUMB */}
 

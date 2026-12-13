@@ -4,7 +4,9 @@ import { Link, useParams } from "react-router-dom";
 
 import { ArrowLeft, PackageSearch, ShoppingBag, X } from "lucide-react";
 
-import { ROUTES } from "../../../config/routes.config";
+import { ROUTES, getProductRoute } from "../../../config/routes.config";
+
+import Seo from "../../../components/seo/Seo";
 
 import { catalogService } from "../../catalog/services/catalog.service";
 
@@ -22,6 +24,10 @@ import ProductInformation from "../components/ProductInformation";
 import ProductDetailsTabs from "../components/ProductDetailsTabs";
 import RelatedProducts from "../components/RelatedProducts";
 import SizeGuide from "../components/SizeGuide";
+
+/* =========================================
+   PRODUCTO NO ENCONTRADO
+========================================= */
 
 /* =========================================
    PRODUCTO NO ENCONTRADO
@@ -298,10 +304,18 @@ function ProductDetailContent({ product }: ProductDetailContentProps) {
    PÁGINA PRINCIPAL
 ========================================= */
 
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
+
 export default function ProductDetailPage() {
   const { slug } = useParams<{
     slug: string;
   }>();
+
+  /* =====================================
+     OBTENER PRODUCTO
+  ===================================== */
 
   const product = slug ? catalogService.getProductBySlug(slug) : undefined;
 
@@ -321,13 +335,42 @@ export default function ProductDetailPage() {
      VALIDACIÓN DEL PRODUCTO
   ===================================== */
 
-  if (!product) {
-    return <ProductNotFound />;
+  if (!product || !product.active) {
+    return (
+      <>
+        <Seo
+          title="Producto no encontrado"
+          description="El producto que estás buscando no está disponible."
+          noIndex
+        />
+
+        <ProductNotFound />
+      </>
+    );
   }
 
   /* =====================================
-     RENDERIZADO
+     IMAGEN PRINCIPAL PARA SEO
   ===================================== */
 
-  return <ProductDetailContent key={product.id} product={product} />;
+  const primaryImage = product.images[0];
+
+  /* =====================================
+     RENDERIZADO Y SEO DINÁMICO
+  ===================================== */
+
+  return (
+    <>
+      <Seo
+        title={product.name}
+        description={product.shortDescription}
+        pathname={getProductRoute(product.slug)}
+        image={primaryImage?.url}
+        imageAlt={primaryImage?.alt ?? product.name}
+        type="product"
+      />
+
+      <ProductDetailContent key={product.id} product={product} />
+    </>
+  );
 }

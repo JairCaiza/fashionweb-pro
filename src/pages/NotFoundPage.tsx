@@ -3,10 +3,16 @@ import { Link } from "react-router-dom";
 
 import Container from "../components/ui/Container";
 import { ROUTES } from "../config/routes.config";
+import Seo from "../components/seo/Seo";
 
 export default function NotFoundPage() {
   return (
     <Container className="flex min-h-[65vh] items-center justify-center py-16">
+      <Seo
+        title="Página no encontrada"
+        description="La página que estás buscando no está disponible."
+        noIndex
+      />
       <div className="animate-fade-up text-center">
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-secondary-light text-secondary">
           <Search size={35} />

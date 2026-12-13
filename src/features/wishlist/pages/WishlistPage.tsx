@@ -11,6 +11,7 @@ import { useWishlist } from "../hooks/useWishlist";
 import WishlistHeader from "../components/WishlistHeader";
 import WishlistGrid from "../components/WishlistGrid";
 import EmptyWishlist from "../components/EmptyWishlist";
+import Seo from "../../../components/seo/Seo";
 
 /* =========================================
    PÁGINA PRINCIPAL
@@ -89,6 +90,12 @@ export default function WishlistPage() {
 
   return (
     <div className="min-h-screen bg-[#FFFCF5]">
+      <Seo
+        title="Mis favoritos"
+        description="Consulta y administra tus productos favoritos."
+        pathname="/favoritos"
+        noIndex
+      />
       {/* Encabezado */}
 
       <WishlistHeader totalItems={totalItems} />

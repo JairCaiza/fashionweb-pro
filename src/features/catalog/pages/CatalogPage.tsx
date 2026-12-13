@@ -8,6 +8,7 @@ import MobileFilters from "../components/MobileFilters";
 import CatalogPagination from "../components/CatalogPagination";
 import EmptyCatalog from "../components/EmptyCatalog";
 import ProductGrid from "../components/ProductGrid";
+import Seo from "../../../components/seo/Seo";
 
 import { useCatalog } from "../hooks/useCatalog";
 
@@ -74,6 +75,11 @@ export default function CatalogPage() {
 
   return (
     <div className="min-h-screen bg-[#FFFCF5]">
+      <Seo
+        title="Catálogo de moda y accesorios"
+        description="Explora nuestro catálogo de prendas tradicionales, moda contemporánea, calzado, accesorios y productos artesanales."
+        pathname="/catalogo"
+      />
       {/* Encabezado dinámico */}
 
       <CatalogHeader selectedCategories={filters.categories} />
