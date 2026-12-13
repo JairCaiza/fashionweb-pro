@@ -24,6 +24,9 @@ import ProductInformation from "../components/ProductInformation";
 import ProductDetailsTabs from "../components/ProductDetailsTabs";
 import RelatedProducts from "../components/RelatedProducts";
 import SizeGuide from "../components/SizeGuide";
+import JsonLd from "../../../components/seo/JsonLd";
+
+import { buildProductJsonLd } from "../../../utils/structured-data.utils";
 
 /* =========================================
    PRODUCTO NO ENCONTRADO
@@ -307,15 +310,10 @@ function ProductDetailContent({ product }: ProductDetailContentProps) {
 /* =========================================
    PÁGINA PRINCIPAL
 ========================================= */
-
 export default function ProductDetailPage() {
   const { slug } = useParams<{
     slug: string;
   }>();
-
-  /* =====================================
-     OBTENER PRODUCTO
-  ===================================== */
 
   const product = slug ? catalogService.getProductBySlug(slug) : undefined;
 
@@ -350,13 +348,13 @@ export default function ProductDetailPage() {
   }
 
   /* =====================================
-     IMAGEN PRINCIPAL PARA SEO
+     IMAGEN PRINCIPAL
   ===================================== */
 
   const primaryImage = product.images[0];
 
   /* =====================================
-     RENDERIZADO Y SEO DINÁMICO
+     RENDERIZADO
   ===================================== */
 
   return (
@@ -369,6 +367,8 @@ export default function ProductDetailPage() {
         imageAlt={primaryImage?.alt ?? product.name}
         type="product"
       />
+
+      <JsonLd data={buildProductJsonLd(product)} />
 
       <ProductDetailContent key={product.id} product={product} />
     </>
